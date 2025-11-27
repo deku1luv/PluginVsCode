@@ -1,0 +1,25 @@
+{
+  "name": "pluginvscode",
+  "displayName": "PluginVsCode",
+  "description": "Плагин PluginVsCode для генерации шаблонов if/for/while.",
+  "version": "0.0.1",
+  "publisher": "karakozov-m3105",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:pluginVsCode.insertBlock"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pluginVsCode.insertBlock",
+        "title": "PluginVsCode: Вставить (if/for/while)"
+      }
+    ]
+  }
+}
