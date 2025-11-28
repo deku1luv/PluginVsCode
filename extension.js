@@ -1,12 +1,17 @@
+// Подключаем API VS Code для работы с расширением
 const vscode = require('vscode');
 
 /**
  * Активация расширения PluginVsCode.
- * Регистрирует команду вставки C++ блоков if/for/while.
+ * Регистрирует команду вставки блоков if/for/while.
  */
 function activate(context) {
   let disposable = vscode.commands.registerCommand(
     'pluginVsCode.insertBlock',
+    /**
+     * Обработчик команды вставки блока C++.
+     * Показывает выбор конструкции и вставляет соответствующий шаблон.
+     */
     async function () {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
@@ -51,10 +56,12 @@ function activate(context) {
     }
   );
 
+  // Регистрируем команду в контексте расширения
   context.subscriptions.push(disposable);
 }
 
 /** Деактивация расширения PluginVsCode. */
 function deactivate() { }
 
+// Экспорт точек входа для VS Code
 module.exports = { activate, deactivate };
